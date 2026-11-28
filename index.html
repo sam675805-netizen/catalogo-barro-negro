@@ -5,30 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Casa Barro Negro - Catálogo</title>
 <style>
-  :root{ --carbon:#1c1a19; --arcilla:#b5533c; --arena:#f5efe6; --verde:#25d366; }
+  :root{ --ink:#221d1a; --mut:#8a7d70; --card:#fff; --line:#e9e0d4; }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,sans-serif;background:var(--arena);color:var(--carbon)}
-  header{background:linear-gradient(160deg,#26221f,#3d342e);color:#f5efe6;padding:34px 22px 26px;text-align:center;border-radius:0 0 26px 26px}
-  header .mark{font-size:2.4rem}
-  h1{font-size:1.5rem;margin:8px 0 4px;font-weight:800;letter-spacing:.5px}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#f5efe6;color:var(--ink);padding-bottom:96px}
+  header{background:linear-gradient(160deg,#26221f,#3d342e);color:#f5efe6;padding:36px 22px 24px;text-align:center;border-radius:0 0 26px 26px}
+  header .mark{font-size:2.5rem}
+  h1{font-size:1.55rem;margin:8px 0 4px;font-weight:800;letter-spacing:.5px}
   .tag{color:#d8c9b8;font-size:.9rem}
-  .ship{display:inline-flex;gap:6px;margin-top:12px;background:#ffffff14;border:1px solid #ffffff2e;padding:5px 14px;border-radius:999px;font-size:.78rem;color:#e8ddd0}
-  h2{padding:20px 20px 6px;font-size:1.05rem;color:#6b5c4d;text-transform:uppercase;letter-spacing:1.5px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 16px}
-  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 10px rgba(40,25,15,.08);display:flex;flex-direction:column}
-  .ph{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem}
-  .body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
-  .body h3{font-size:.92rem;margin-bottom:3px}
-  .body p{font-size:.72rem;color:#8a7a6a;line-height:1.35;flex:1}
-  .price{font-weight:800;color:var(--arcilla);margin:6px 0 8px;font-size:.98rem}
-  .ask{background:var(--verde);color:#fff;border:none;border-radius:10px;padding:9px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-  .info{margin:8px 16px 90px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 3px 10px rgba(40,25,15,.08)}
-  .info h2{padding:0 0 8px}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{background:#ffffff14;border:1px solid #ffffff2e;padding:5px 13px;border-radius:999px;font-size:.76rem;color:#d8c9b8}
+  .toolbar{position:sticky;top:0;z-index:20;background:#f5efe6;padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .search input{border:none;outline:none;flex:1;font-size:.95rem;background:transparent;color:var(--ink)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer}
+  .tab.on{background:#4a3f35;border-color:#4a3f35;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 3px 10px rgba(40,25,15,.08);display:flex;flex-direction:column}
+  .ph{height:104px;display:flex;align-items:center;justify-content:center;font-size:2.9rem}
+  .pbody{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+  .pbody h3{font-size:.92rem;margin-bottom:3px}
+  .pbody p{font-size:.72rem;color:var(--mut);line-height:1.35;flex:1}
+  .price{font-weight:800;color:#b5533c;margin:6px 0 8px;font-size:.98rem}
+  .add{background:#4a3f35;color:#fff;border:none;border-radius:10px;padding:9px;font-size:.82rem;font-weight:700;cursor:pointer;width:100%}
+  .step{display:flex;align-items:center;justify-content:space-between;background:#f6f1e8;border-radius:10px;padding:4px}
+  .step button{width:32px;height:32px;border:none;border-radius:8px;background:#4a3f35;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+  .step b{font-size:.95rem}
+  .empty{text-align:center;padding:48px 20px;color:var(--mut)}
+  .empty .big{font-size:2.6rem;margin-bottom:10px}
+  .info{margin:6px 16px 16px;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 3px 10px rgba(40,25,15,.08)}
+  .info h2{font-size:1.02rem;color:var(--ink);margin-bottom:10px;text-transform:none;letter-spacing:0;padding:0}
   .info ul{list-style:none;font-size:.88rem;display:grid;gap:8px}
   .info li{display:flex;gap:10px;align-items:flex-start}
-  .wafloat{position:fixed;bottom:18px;right:18px;width:58px;height:58px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,211,102,.5);text-decoration:none;font-size:1.7rem}
-  footer{text-align:center;padding:0 18px 24px;font-size:.72rem;color:#a5937f}
-  .demo-tag{position:fixed;top:10px;right:10px;background:#000a;color:#fff;font-size:.65rem;padding:3px 10px;border-radius:999px;z-index:9}
+  footer{text-align:center;padding:0 18px 24px;font-size:.72rem;color:var(--mut)}
+  .demo-tag{position:fixed;top:10px;right:10px;background:#000a;color:#fff;font-size:.65rem;padding:3px 10px;border-radius:999px;z-index:60}
+  /* barra del carrito */
+  .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;background:#1c1a19;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;border:none;font-size:.95rem}
+  .bar .n{background:#4a3f35;border-radius:999px;padding:2px 9px;font-weight:800;font-size:.82rem;margin-right:8px}
+  .bar .t{font-weight:800}
+  .bar.hidden{display:none}
+  /* hoja del carrito */
+  .sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(15,10,5,.55);display:none}
+  .sheet-wrap.open{display:block}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;background:var(--card);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+  .sheet header{background:none;color:var(--ink);padding:16px 18px 10px;text-align:left;border-radius:0;display:flex;justify-content:space-between;align-items:center}
+  .sheet header h2{font-size:1.15rem;margin:0}
+  .x{border:none;background:#f1ece3;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer}
+  .sheet .scroll{overflow-y:auto;padding:0 18px 18px}
+  .line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .line .em{font-size:1.5rem}
+  .line .mid{flex:1}
+  .line .mid b{font-size:.9rem;display:block}
+  .line .mid span{font-size:.75rem;color:var(--mut)}
+  .line .step{width:96px}
+  .line .step button{width:28px;height:28px}
+  .del{border:none;background:none;color:#c0392b;font-size:.95rem;cursor:pointer;padding:4px}
+  .totals{padding:12px 0;font-size:.9rem}
+  .totals .row{display:flex;justify-content:space-between;padding:3px 0}
+  .totals .grand{font-size:1.08rem;font-weight:800;border-top:2px solid var(--line);margin-top:6px;padding-top:8px}
+  .f{margin:10px 0}
+  .f label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.92rem;background:#fdfbf7;color:var(--ink);outline:none;font-family:inherit}
+  .f textarea{resize:vertical;min-height:56px}
+  .send{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;width:100%;margin-top:8px;text-decoration:none}
+  .hint{font-size:.72rem;color:var(--mut);text-align:center;margin-top:8px}
+  .cempty{text-align:center;padding:26px 10px;color:var(--mut)}
+  .cempty .big{font-size:2.2rem;margin-bottom:8px}
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1c1a19;color:#fff;padding:8px 16px;border-radius:999px;font-size:.82rem;opacity:0;transition:opacity .2s;z-index:70;pointer-events:none}
 </style>
 </head>
 <body>
@@ -37,47 +81,149 @@
   <div class="mark">🏺</div>
   <h1>Casa Barro Negro</h1>
   <div class="tag">Artesanías de San Bartolo Coyotepec, Oaxaca</div>
-  <div class="ship">📦 Envíos a todo México · Hecho a mano</div>
+  <div class="chips"><span class="chip">📦 Envíos a todo México</span><span class="chip">🙌 Hecho a mano</span><span class="chip">🕐 Lun–Sáb 9:00–17:00</span></div>
 </header>
 
-<h2>Catálogo</h2>
+<div class="toolbar">
+  <div class="search">🔎 <input id="q" type="search" placeholder="Buscar pieza..." oninput="render()"></div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
 <div class="grid" id="grid"></div>
+<div class="empty" id="noResults" style="display:none"><div class="big">🧐</div>No encontramos nada con esa búsqueda.<br>Prueba con otra palabra.</div>
 
 <div class="info">
   <h2>Sobre el taller</h2>
-  <ul>
-    <li>👨‍👩‍👧 <span>Taller familiar con 3 generaciones trabajando el barro negro.</span></li>
-    <li>🕐 <span>Visitas al taller: lunes a sábado, 9:00 AM – 5:00 PM.</span></li>
-    <li>📍 <span>San Bartolo Coyotepec, 20 min del centro de Oaxaca.</span></li>
-    <li>💳 <span>Aceptamos transferencia y pago contra entrega local.</span></li>
-  </ul>
+  <ul><li>👨‍👩‍👧 <span>Taller familiar con 3 generaciones trabajando el barro negro.</span></li><li>📦 <span>Envío nacional: $150, gratis desde $2,000. Empaque protegido.</span></li><li>💳 <span>Aceptamos transferencia y pago contra entrega local.</span></li></ul>
 </div>
-
-<a class="wafloat" id="waFloat" href="#" aria-label="WhatsApp">🟢</a>
 <footer>Catálogo digital de demostración · Casa Barro Negro es un negocio ficticio</footer>
+
+<button class="bar hidden" id="bar" onclick="openSheet()"><span><span class="n" id="barN">0</span> Ver carrito</span><span class="t" id="barT">$0</span></button>
+
+<div class="sheet-wrap" id="wrap" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <header><h2>Tu carrito</h2><button class="x" onclick="closeSheet()">✕</button></header>
+    <div class="scroll">
+      <div id="lines"></div>
+      <div class="cempty" id="cEmpty"><div class="big">🛒</div>Tu carrito está vacío.<br>Agrega una pieza del catálogo.</div>
+      <div id="cartBody" style="display:none">
+        <div class="totals" id="totals"></div>
+        <div id="fields"></div>
+        <button class="send" id="send" onclick="sendWA()">🟢 Enviar pedido por WhatsApp</button>
+        <div class="hint">Se abre WhatsApp con tu pedido ya escrito. No se cobra nada aquí.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const WA = "https://wa.me/529513456789?text=";
-const fallback = "Hola, me interesa un producto de su catalogo";
-const PRODUCTS = [
-  {n:"Vasija pulida grande", d:"Barro negro bruñido a mano, 28 cm. Pieza única.", p:"$1,450", e:"🏺", bg:"#efe3d5"},
-  {n:"Juego de 4 mezcaleros", d:"Copitas artesanales con acabado mate.", p:"$380", e:"🥃", bg:"#e8ded2"},
-  {n:"Florero texturizado", d:"Diseño calado con motivos zapotecos, 22 cm.", p:"$890", e:"🌸", bg:"#f0e8db"},
-  {n:"Juego de café (6 pzs)", d:"Tazas con platos, esmalte natural grafito.", p:"$640", e:"☕", bg:"#e5dcd0"},
-  {n:"Lámpara de mesa", d:"Base de barro perforado, luz cálida incluida.", p:"$1,150", e:"💡", bg:"#efe3d5"},
-  {n:"Figura de jaguar", d:"Pieza decorativa de 15 cm, acabado espejo.", p:"$520", e:"🐆", bg:"#eae0d4"}
-];
-const grid = document.getElementById('grid');
-PRODUCTS.forEach(p=>{
-  const a = document.createElement('div');
-  a.className = 'card';
-  const link = WA + encodeURIComponent(`Hola, me interesa: ${p.n} (${p.p}). ¿Sigue disponible?`);
-  a.innerHTML = `<div class="ph" style="background:${p.bg}">${p.e}</div>
-    <div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="price">${p.p}</div>
-    <a class="ask" href="${link}" target="_blank" rel="noopener">🟢 Preguntar</a></div>`;
-  grid.appendChild(a);
-});
-document.getElementById('waFloat').href = WA + encodeURIComponent(fallback);
+const CFG = {"addLabel": "Agregar", "cartSingular": "tu carrito", "msgIntro": "Hola, me interesa comprar estas piezas:", "fields": [{"id": "nombre", "label": "Tu nombre", "ph": "Ej. Carlos Ruiz", "required": true, "msg": "Nombre"}, {"id": "entrega", "label": "Entrega", "type": "select", "options": ["Envío a domicilio", "Recojo en el taller"], "msg": "Entrega"}, {"id": "ciudad", "label": "Ciudad y código postal (para envío)", "ph": "Ej. Oaxaca, 68000", "msg": "Envío a"}, {"id": "notas", "label": "Notas", "type": "textarea", "ph": "¿Es para regalo?", "msg": "Notas"}], "products": [{"id": "vasija", "name": "Vasija pulida grande", "desc": "Barro negro bruñido a mano, 28 cm. Pieza única.", "price": 1450, "cat": "Vasijas", "emoji": "🏺", "bg": "#efe6da"}, {"id": "vasija2", "name": "Vasija chica", "desc": "Acabado mate, 15 cm, ideal para centro de mesa.", "price": 680, "cat": "Vasijas", "emoji": "🏺", "bg": "#e9ded0"}, {"id": "mezcaleros", "name": "Juego de 4 mezcaleros", "desc": "Copitas artesanales con acabado mate.", "price": 380, "cat": "Cocina", "emoji": "🥃", "bg": "#f1e8da"}, {"id": "cafe", "name": "Juego de café (6 pzs)", "desc": "Tazas con platos, esmalte natural grafito.", "price": 640, "cat": "Cocina", "emoji": "☕", "bg": "#e7ded2"}, {"id": "florero", "name": "Florero texturizado", "desc": "Diseño calado con motivos zapotecos, 22 cm.", "price": 890, "cat": "Decoración", "emoji": "🌸", "bg": "#f6e9e4"}, {"id": "lampara", "name": "Lámpara de mesa", "desc": "Base de barro perforado, luz cálida incluida.", "price": 1120, "cat": "Decoración", "emoji": "💡", "bg": "#f3ead9"}, {"id": "espejo", "name": "Espejo con marco de barro", "desc": "Marco tallado a mano, 40 cm de diámetro.", "price": 980, "cat": "Decoración", "emoji": "🪞", "bg": "#e9ecef"}, {"id": "catrina", "name": "Catrina 30 cm", "desc": "Figura pintada a mano, edición del taller.", "price": 1650, "cat": "Figuras", "emoji": "💀", "bg": "#efe6f2"}, {"id": "perro", "name": "Perro de barro", "desc": "Figura tradicional, 18 cm.", "price": 520, "cat": "Figuras", "emoji": "🐕", "bg": "#efe8dc"}, {"id": "olla", "name": "Olla de frijol", "desc": "Para estufa de gas, 3 L, con tapa.", "price": 760, "cat": "Cocina", "emoji": "🍲", "bg": "#e9e2d6"}]};
+const KEY = "cart_catalogo";
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ cart = {}; }
+let cat = "Todo";
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("es-MX");
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(cart)); }
+function count(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function total(){ return Object.entries(cart).reduce((a,[id,q])=>{ const p=CFG.products.find(p=>p.id===id); return a + (p? p.price*q : 0); },0); }
+
+function renderTabs(){
+  const cats = ["Todo", ...new Set(CFG.products.map(p=>p.cat))];
+  $("tabs").innerHTML = cats.map(c=>`<button class="tab ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+}
+
+function render(){
+  renderTabs();
+  const q = ($("q").value||"").toLowerCase().trim();
+  const list = CFG.products.filter(p =>
+    (cat==="Todo" || p.cat===cat) &&
+    (!q || (p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q)));
+  $("noResults").style.display = list.length ? "none" : "block";
+  $("grid").innerHTML = list.map(p=>{
+    const q2 = cart[p.id]||0;
+    const ctl = q2===0
+      ? `<button class="add" onclick="setQty('${p.id}',1)">＋ ${CFG.addLabel}</button>`
+      : `<div class="step"><button onclick="setQty('${p.id}',${q2-1})">−</button><b>${q2}</b><button onclick="setQty('${p.id}',${q2+1})">＋</button></div>`;
+    return `<div class="card">
+      <div class="ph" style="background:${p.bg}">${p.emoji}</div>
+      <div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="price">${money(p.price)}${p.unit? " <small style='font-weight:400;color:var(--mut)'>"+p.unit+"</small>":""}</div>
+      ${ctl}</div></div>`;
+  }).join("");
+  const n = count(), t = total();
+  $("bar").classList.toggle("hidden", n===0);
+  $("barN").textContent = n;
+  $("barT").textContent = money(t);
+  if ($("wrap").classList.contains("open")) renderSheet();
+}
+
+function setQty(id, q){
+  if (q<=0) delete cart[id]; else cart[id]=q;
+  save(); render();
+  if (q>0 && (cart[id]===1 && q===1)) toast("Agregado a " + CFG.cartSingular);
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.opacity=1; setTimeout(()=>t.style.opacity=0,1200); }
+
+function openSheet(){ $("wrap").classList.add("open"); renderSheet(); }
+function closeSheet(){ $("wrap").classList.remove("open"); }
+
+function renderSheet(){
+  const ids = Object.keys(cart);
+  $("cEmpty").style.display = ids.length ? "none" : "block";
+  $("cartBody").style.display = ids.length ? "block" : "none";
+  $("lines").innerHTML = ids.map(id=>{
+    const p = CFG.products.find(p=>p.id===id); if(!p) return "";
+    const q = cart[id];
+    return `<div class="line">
+      <div class="em">${p.emoji}</div>
+      <div class="mid"><b>${p.name}</b><span>${money(p.price)}${p.unit? " "+p.unit : ""}</span></div>
+      <div class="step"><button onclick="setQty('${id}',${q-1})">−</button><b>${q}</b><button onclick="setQty('${id}',${q+1})">＋</button></div>
+      <button class="del" onclick="setQty('${id}',0)" title="Quitar">🗑</button>
+    </div>`;
+  }).join("");
+  const t = total();
+  $("totals").innerHTML =
+    ids.map(id=>{ const p=CFG.products.find(p=>p.id===id); return `<div class="row"><span>${cart[id]} × ${p.name}</span><span>${money(p.price*cart[id])}</span></div>`; }).join("") +
+    `<div class="row grand"><span>Total</span><span>${money(t)}</span></div>`;
+  if (!$("fields").dataset.built){
+    $("fields").innerHTML = CFG.fields.map(f=>{
+      if (f.type==="select") return `<div class="f"><label>${f.label}</label><select id="f_${f.id}" onchange="updSummary()">${f.options.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
+      if (f.type==="textarea") return `<div class="f"><label>${f.label}</label><textarea id="f_${f.id}" placeholder="${f.ph||""}" oninput="updSummary()"></textarea></div>`;
+      return `<div class="f"><label>${f.label}</label><input id="f_${f.id}" type="${f.type||"text"}" placeholder="${f.ph||""}" oninput="updSummary()"></div>`;
+    }).join("");
+    $("fields").dataset.built = "1";
+  }
+}
+
+function fval(id){ const el = $("f_"+id); return el ? el.value.trim() : ""; }
+
+function compose(){
+  const ids = Object.keys(cart);
+  const L = [];
+  L.push(CFG.msgIntro);
+  L.push("");
+  ids.forEach(id=>{ const p=CFG.products.find(p=>p.id===id); L.push(`• ${cart[id]} × ${p.name} — ${money(p.price*cart[id])}`); });
+  L.push("");
+  L.push(`Total: ${money(total())}`);
+  L.push("");
+  CFG.fields.forEach(f=>{ const v=fval(f.id); if (v) L.push(`${f.msg||f.label}: ${v}`); });
+  return L.join("\n");
+}
+
+function updSummary(){ /* los campos se leen al enviar; nada que redibujar */ }
+
+function sendWA(){
+  if (!Object.keys(cart).length) return;
+  const req = CFG.fields.find(f=>f.required);
+  if (req && !fval(req.id)){ toast("Falta: " + req.label); $("f_"+req.id).focus(); return; }
+  window.open(WA + encodeURIComponent(compose()), "_blank");
+}
+
+render();
 </script>
 </body>
 </html>
