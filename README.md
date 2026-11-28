@@ -14,6 +14,7 @@ Todos los datos (negocio, productos, precios, teléfono) son ficticios.
 - Datos del cliente: nombre, entrega (envío/recoger), ciudad y notas.
 - Resumen del pedido y envío por WhatsApp con el mensaje ya armado.
 - Estados vacíos (búsqueda sin resultados, carrito vacío).
+- Ilustraciones SVG propias por producto (sin fotos de stock).
 - Diseño mobile-first, sin dependencias: un solo `index.html`.
 
 ## Editar
