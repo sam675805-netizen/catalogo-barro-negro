@@ -1,23 +1,25 @@
 # Catálogo de productos — Casa Barro Negro (demo)
 
-Catálogo en línea para un taller de artesanías: cada producto tiene su botón
-"Me interesa" que abre WhatsApp con el mensaje del producto elegido.
+Catálogo completo para un taller/tienda: búsqueda, categorías, carrito con
+cantidades, datos del cliente y pedido armado por WhatsApp.
 **Demo en vivo:** https://sam675805-netizen.github.io/catalogo-barro-negro/
 
 Todos los datos (negocio, productos, precios, teléfono) son ficticios.
 
 ## Qué incluye
 
-- Catálogo con 6 productos, fotos de marcador, precios y descripción.
-- Filtro por categoría.
-- Botón de WhatsApp por producto con mensaje prellenado.
+- Catálogo con búsqueda y categorías (Vasijas, Cocina, Decoración, Figuras).
+- Carrito completo: agregar/quitar, cantidades, subtotal por línea y total.
+- Persistencia del carrito en el navegador (localStorage).
+- Datos del cliente: nombre, entrega (envío/recoger), ciudad y notas.
+- Resumen del pedido y envío por WhatsApp con el mensaje ya armado.
+- Estados vacíos (búsqueda sin resultados, carrito vacío).
 - Diseño mobile-first, sin dependencias: un solo `index.html`.
 
 ## Editar
 
-Los productos están en el arreglo `PRODUCTOS` dentro de `index.html`
-(nombre, precio, categoría, descripción). El número de WhatsApp está en la
-constante `WHATSAPP`.
+Los productos están en el arreglo `products` dentro de `index.html`.
+El número de WhatsApp está en la constante `WA`.
 
 ## Tecnología
 
